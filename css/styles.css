@@ -1,0 +1,92 @@
+/* ===== Tema: galaxia matemática (colorido, igual en modo claro u oscuro) ===== */
+:root{
+  --bg:#0e1033; --panel:rgba(255,255,255,.08); --line:rgba(255,255,255,.2);
+  --txt:#f4f4ff; --soft:#b9bdf0;
+  --cell1:#7aa8ff; --cell2:#4b5fe8; --open:rgba(255,255,255,.1);
+  --bad1:#ff9a3c; --bad2:#ff3d5a; --ok1:#4ce0a0; --ok2:#16a870;
+  --pink:#ff4fa3; --violet:#7c4dff;
+  box-sizing:border-box; color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100vh; color:var(--txt);
+  font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 12% 0%,rgba(124,77,255,.75),transparent 45%),
+    radial-gradient(circle at 95% 8%,rgba(255,79,163,.55),transparent 40%),
+    radial-gradient(circle at 50% 100%,rgba(30,200,255,.35),transparent 50%),
+    var(--bg);
+  background-attachment:fixed;
+  display:flex; flex-direction:column; align-items:center; padding:16px 12px 30px;
+}
+header{text-align:center}
+h1{
+  margin:6px 0 4px; font-size:clamp(1.7rem,6vw,2.5rem); letter-spacing:.01em;
+  background:linear-gradient(90deg,#ffd86b,#ff7ab8,#8ec5ff); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.sub{margin:0 auto 16px; max-width:34rem; color:var(--soft); line-height:1.5; font-size:.97rem}
+main{display:flex; flex-direction:column; align-items:center; width:100%}
+.bar{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; margin-bottom:12px}
+
+.stat{
+  min-width:96px; text-align:center; padding:7px 14px; border-radius:999px; font-weight:700;
+  background:linear-gradient(135deg,#3a2fb0,#7c4dff); border:1.5px solid var(--line);
+}
+#mines{background:linear-gradient(135deg,#c2185b,#ff4fa3)}
+button,select{font:inherit; color:var(--txt)}
+.btn{
+  padding:8px 14px; border-radius:12px; cursor:pointer; font-weight:700; border:1.5px solid var(--line);
+  background:var(--panel); backdrop-filter:blur(6px);
+}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn.on{background:linear-gradient(135deg,var(--pink),var(--violet)); border-color:transparent}
+select.btn option{color:#111}
+.btn:focus-visible,.c:focus-visible,.opt:focus-visible,.go:focus-visible{outline:3px solid #ffd86b; outline-offset:2px}
+
+/* ===== Tablero ===== */
+#board{
+  display:grid; gap:4px; padding:10px; border-radius:16px; touch-action:manipulation; user-select:none; -webkit-user-select:none;
+  background:var(--panel); border:1.5px solid var(--line); backdrop-filter:blur(8px);
+  box-shadow:0 14px 40px rgba(0,0,0,.4);
+}
+.c{
+  width:var(--s); height:var(--s); padding:0; border:0; border-radius:8px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font:800 calc(var(--s)*.52)/1 "Trebuchet MS",Verdana,sans-serif;
+  background:linear-gradient(145deg,var(--cell1),var(--cell2));
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.35);
+}
+.c:hover:not(.r){filter:brightness(1.18)}
+.c.r{background:var(--open); box-shadow:none; cursor:default}
+.c.boom{background:linear-gradient(145deg,var(--bad1),var(--bad2)); box-shadow:0 0 14px rgba(255,61,90,.7)}
+.c.safe{background:linear-gradient(145deg,var(--ok1),var(--ok2)); box-shadow:0 0 14px rgba(76,224,160,.6)}
+.n1{color:#7fd1ff}.n2{color:#7dffa0}.n3{color:#ff8080}.n4{color:#c9a0ff}
+.n5{color:#ffb86b}.n6{color:#5ff0e0}.n7{color:#fff}.n8{color:#d5d5ee}
+.msg{min-height:1.6em; margin:14px 0 0; font-size:1.05rem; text-align:center; font-weight:700}
+
+/* ===== Ventana de pregunta ===== */
+.ov{position:fixed; inset:0; background:rgba(6,6,30,.75); display:none; align-items:center; justify-content:center; padding:14px; z-index:10; overflow-y:auto}
+.ov.show{display:flex}
+.box{
+  width:100%; max-width:540px; margin:auto; padding:20px 18px 18px; border-radius:18px;
+  background:linear-gradient(160deg,#1c1f5e,#2b1a63); border:2px solid #8b7bff;
+  box-shadow:0 0 40px rgba(124,77,255,.55);
+}
+.tag{margin:0 0 8px; font-weight:800; color:#ffb86b; font-size:1rem}
+.q{margin:0 0 16px; font-size:1.15rem; line-height:1.5}
+.opt{
+  display:block; width:100%; text-align:left; margin-bottom:9px; padding:11px 14px; border-radius:12px; cursor:pointer;
+  font-size:1.02rem; line-height:1.35; background:rgba(255,255,255,.09); border:1.5px solid var(--line);
+}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.2); border-color:#ffd86b}
+.opt.good{background:linear-gradient(135deg,var(--ok1),var(--ok2)); border-color:transparent; color:#04281a; font-weight:700}
+.opt.bad{background:linear-gradient(135deg,var(--bad1),var(--bad2)); border-color:transparent; color:#fff}
+.fb{margin-top:12px; line-height:1.55; font-size:1rem; color:var(--soft)}
+.fb b{display:block; margin-bottom:4px; color:var(--txt); font-size:1.08rem}
+.go{
+  margin-top:14px; width:100%; padding:12px; border:0; border-radius:12px; cursor:pointer; font-weight:800; font-size:1.02rem;
+  background:linear-gradient(135deg,var(--pink),var(--violet));
+}
+@media (prefers-reduced-motion:no-preference){.c,.opt,.btn{transition:filter .12s,background .12s}}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buscaminas de Lagrange</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>💣 Buscaminas de Lagrange</h1>
+    <p class="sub">Descubre todas las casillas seguras. Si pisas una mina, resuelve un problema de multiplicadores de Lagrange para desactivarla. Si fallas, pierdes una vida.</p>
+  </header>
+
+  <main>
+    <div class="bar">
+      <div class="stat" id="lives" aria-live="polite"></div>
+      <div class="stat" id="mines"></div>
+      <select id="lvl" class="btn" aria-label="Dificultad">
+        <option value="0">Fácil 8×8</option>
+        <option value="1" selected>Medio 10×10</option>
+        <option value="2">Difícil 12×12</option>
+      </select>
+    </div>
+    <div class="bar">
+      <button class="btn" id="flag" aria-pressed="false">🚩 Modo bandera</button>
+      <button class="btn" id="new">🔄 Nueva partida</button>
+    </div>
+
+    <div id="board" role="grid" aria-label="Tablero"></div>
+    <p class="msg" id="msg"></p>
+  </main>
+
+  <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="qt">
+    <div class="box">
+      <p class="tag" id="qt">💥 ¡Pisaste una mina! Resuelve para desactivarla</p>
+      <p class="q" id="qq"></p>
+      <div id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="go" id="go" style="display:none">Continuar</button>
+    </div>
+  </div>
+
+  <script src="js/data/questions.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
